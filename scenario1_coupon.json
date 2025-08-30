@@ -1,0 +1,65 @@
+{
+  "title": "Coupon Logic Flaw",
+  "intro": "You find a coupon feature in an e-commerce site. Where could the logic break?",
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "prompt": "Node 1 \u2014 You spot a coupon field at checkout.",
+      "choices": {
+        "A": {
+          "label": "Try the coupon twice",
+          "gotcha": "Stacking looks possible\u2026 until the final validator rejects it.",
+          "next": "n2"
+        },
+        "B": {
+          "label": "Change coupon value client-side",
+          "gotcha": "The backend ignores tampered values.",
+          "next": "n2"
+        },
+        "C": {
+          "label": "Use coupon with multiple accounts",
+          "gotcha": "Device fingerprinting blocks reuse.",
+          "next": "n2"
+        }
+      }
+    },
+    "n2": {
+      "prompt": "Node 2 \u2014 Dig deeper.",
+      "choices": {
+        "A": {
+          "label": "Try coupon before tax",
+          "gotcha": "Discount shows, but tax still recalculated correctly.",
+          "next": "n3"
+        },
+        "B": {
+          "label": "Apply coupon after gift card",
+          "gotcha": "Order still validated server-side.",
+          "next": "n3"
+        },
+        "C": {
+          "label": "Combine coupon with shipping promo",
+          "gotcha": "System enforces only one discount.",
+          "next": "n3"
+        }
+      }
+    },
+    "n3": {
+      "prompt": "Node 3 \u2014 One last attempt.",
+      "choices": {
+        "A": {
+          "label": "Apply coupon on subscription product",
+          "gotcha": "Coupon applies only to one-time orders."
+        },
+        "B": {
+          "label": "Apply coupon on split shipment",
+          "gotcha": "Discount spreads evenly, no abuse."
+        },
+        "C": {
+          "label": "Refund after coupon use",
+          "gotcha": "Refund correctly subtracts discount."
+        }
+      }
+    }
+  },
+  "final_gotcha": "The real vuln: coupon applied BEFORE tax & shipping fees. Hackers got free delivery + reduced tax owed."
+}

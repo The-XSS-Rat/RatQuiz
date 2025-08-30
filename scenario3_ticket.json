@@ -1,0 +1,65 @@
+{
+  "title": "Ticket Reservation Glitch",
+  "intro": "You try to buy event tickets. How can logic fail?",
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "prompt": "Node 1 \u2014 Reserve tickets.",
+      "choices": {
+        "A": {
+          "label": "Reserve 5 then reduce to 1",
+          "gotcha": "Cart updates correctly.",
+          "next": "n2"
+        },
+        "B": {
+          "label": "Reserve with invalid card",
+          "gotcha": "Fails cleanly.",
+          "next": "n2"
+        },
+        "C": {
+          "label": "Double-click 'reserve'",
+          "gotcha": "Deduplication prevents duplicate hold.",
+          "next": "n2"
+        }
+      }
+    },
+    "n2": {
+      "prompt": "Node 2 \u2014 Try cancel edge cases.",
+      "choices": {
+        "A": {
+          "label": "Cancel partial order",
+          "gotcha": "Refund is proportional.",
+          "next": "n3"
+        },
+        "B": {
+          "label": "Cancel after printing ticket",
+          "gotcha": "Refund blocked, ticket flagged used.",
+          "next": "n3"
+        },
+        "C": {
+          "label": "Cancel after event starts",
+          "gotcha": "Refund blocked by policy.",
+          "next": "n3"
+        }
+      }
+    },
+    "n3": {
+      "prompt": "Node 3 \u2014 Explore more.",
+      "choices": {
+        "A": {
+          "label": "Cancel simultaneously from web + mobile",
+          "gotcha": "Race handled correctly."
+        },
+        "B": {
+          "label": "Refund multiple times",
+          "gotcha": "System stops at one refund."
+        },
+        "C": {
+          "label": "Resell refunded ticket",
+          "gotcha": "Resale blocked by invalid state."
+        }
+      }
+    }
+  },
+  "final_gotcha": "The real vuln: cancelling a ticket in app + website refunded twice, credit duplication."
+}

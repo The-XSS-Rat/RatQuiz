@@ -1,0 +1,65 @@
+{
+  "title": "Trial Account Abuse",
+  "intro": "A SaaS app gives 14-day free trials. Can you stretch them?",
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "prompt": "Node 1 \u2014 Try signup bypasses.",
+      "choices": {
+        "A": {
+          "label": "New email signup",
+          "gotcha": "Device fingerprint stops repeat trials.",
+          "next": "n2"
+        },
+        "B": {
+          "label": "Use fake card",
+          "gotcha": "Validation blocks.",
+          "next": "n2"
+        },
+        "C": {
+          "label": "Change trial end date",
+          "gotcha": "Server ignores tampering.",
+          "next": "n2"
+        }
+      }
+    },
+    "n2": {
+      "prompt": "Node 2 \u2014 Attempt advanced tricks.",
+      "choices": {
+        "A": {
+          "label": "VPN new IP",
+          "gotcha": "Trial tied to account not IP.",
+          "next": "n3"
+        },
+        "B": {
+          "label": "Clear cookies + retry",
+          "gotcha": "Trial server-enforced.",
+          "next": "n3"
+        },
+        "C": {
+          "label": "Use disposable phone number",
+          "gotcha": "Phone validation stops abuse.",
+          "next": "n3"
+        }
+      }
+    },
+    "n3": {
+      "prompt": "Node 3 \u2014 Push limits.",
+      "choices": {
+        "A": {
+          "label": "Password reset expired trial",
+          "gotcha": "Trial remains expired normally."
+        },
+        "B": {
+          "label": "Upgrade \u2192 downgrade instantly",
+          "gotcha": "Downgrade resumes old expiration."
+        },
+        "C": {
+          "label": "Invite self to team plan",
+          "gotcha": "Team members inherit trial status."
+        }
+      }
+    }
+  },
+  "final_gotcha": "The real vuln: password reset endpoint accidentally **reactivated expired trials**, allowing endless free accounts."
+}

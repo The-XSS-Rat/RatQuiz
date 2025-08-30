@@ -1,0 +1,65 @@
+{
+  "title": "Bank Transfer Race",
+  "intro": "A fintech app handles P2P transfers. Can timing attacks break logic?",
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "prompt": "Node 1 \u2014 You test transfers.",
+      "choices": {
+        "A": {
+          "label": "Send 2 transfers at once",
+          "gotcha": "System rejects one as duplicate.",
+          "next": "n2"
+        },
+        "B": {
+          "label": "Send negative amount",
+          "gotcha": "Validation blocks non-positive values.",
+          "next": "n2"
+        },
+        "C": {
+          "label": "Change account_id",
+          "gotcha": "Authorization blocks other accounts.",
+          "next": "n2"
+        }
+      }
+    },
+    "n2": {
+      "prompt": "Node 2 \u2014 Dig deeper.",
+      "choices": {
+        "A": {
+          "label": "Cancel transfer mid-flight",
+          "gotcha": "Rollback clears funds properly.",
+          "next": "n3"
+        },
+        "B": {
+          "label": "Retry transfer with same token",
+          "gotcha": "Idempotency key stops double-send.",
+          "next": "n3"
+        },
+        "C": {
+          "label": "Replay completed transfer",
+          "gotcha": "System rejects old transaction IDs.",
+          "next": "n3"
+        }
+      }
+    },
+    "n3": {
+      "prompt": "Node 3 \u2014 Final push.",
+      "choices": {
+        "A": {
+          "label": "Cancel twice in web & mobile",
+          "gotcha": "Refund happens once only."
+        },
+        "B": {
+          "label": "Transfer + cancel in parallel",
+          "gotcha": "Race properly syncs balances."
+        },
+        "C": {
+          "label": "Export transactions CSV",
+          "gotcha": "Exports scoped to user."
+        }
+      }
+    }
+  },
+  "final_gotcha": "The real vuln: cancelling via **two different endpoints** refunded users twice, duplicating money."
+}

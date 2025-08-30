@@ -1,0 +1,65 @@
+{
+  "title": "Refund Exploit in Food App",
+  "intro": "Food delivery app offers wallet + card payments. Where can refunds break?",
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "prompt": "Node 1 \u2014 Play with payments.",
+      "choices": {
+        "A": {
+          "label": "Cancel order mid-pay",
+          "gotcha": "Rollback works.",
+          "next": "n2"
+        },
+        "B": {
+          "label": "Submit negative amount",
+          "gotcha": "Validation stops.",
+          "next": "n2"
+        },
+        "C": {
+          "label": "Double-submit order",
+          "gotcha": "Merges into one.",
+          "next": "n2"
+        }
+      }
+    },
+    "n2": {
+      "prompt": "Node 2 \u2014 Mix payment sources.",
+      "choices": {
+        "A": {
+          "label": "Switch wallet \u2192 card",
+          "gotcha": "Fails gracefully.",
+          "next": "n3"
+        },
+        "B": {
+          "label": "Apply coupon after payment screen",
+          "gotcha": "Ignored post-payment.",
+          "next": "n3"
+        },
+        "C": {
+          "label": "Wallet + gift card split",
+          "gotcha": "System enforces one method.",
+          "next": "n3"
+        }
+      }
+    },
+    "n3": {
+      "prompt": "Node 3 \u2014 Refund edge cases.",
+      "choices": {
+        "A": {
+          "label": "Refund after cancel",
+          "gotcha": "Refund correct once."
+        },
+        "B": {
+          "label": "Refund card + wallet same order",
+          "gotcha": "Refund happens only once."
+        },
+        "C": {
+          "label": "Refund after partial delivery",
+          "gotcha": "Prorated refund applied correctly."
+        }
+      }
+    }
+  },
+  "final_gotcha": "The real vuln: refund logic mistakenly credited **both wallet and card** for the same cancelled order."
+}

@@ -1,0 +1,85 @@
+{
+  "title": "Trial Trickery — Live",
+  "intro": "A SaaS offers a 14-day trial. Every path leads to a gotcha. Learn where the real flaw hides.",
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "prompt": "Node 1 — Trial ends. What do you attempt?",
+      "choices": {
+        "A": {
+          "label": "Use a fake card",
+          "gotcha": "Card validation & risk checks block this.",
+          "next": "n2"
+        },
+        "B": {
+          "label": "Register a new email",
+          "gotcha": "Device fingerprinting ties you to prior trial.",
+          "next": "n3"
+        },
+        "C": {
+          "label": "Change plan ID via API",
+          "gotcha": "Server enforces plan ID; client edits ignored.",
+          "next": "n4"
+        }
+      }
+    },
+    "n2": {
+      "prompt": "Node 2 — Payments angle didn’t land. Next move?",
+      "choices": {
+        "A": {
+          "label": "BIN fuzzing for pass-through",
+          "gotcha": "Risk engine blocks suspicious BINs.",
+          "next": "n4"
+        },
+        "B": {
+          "label": "3DS challenge downgrade",
+          "gotcha": "Merchant requires step-up; blocked.",
+          "next": "n4"
+        },
+        "C": {
+          "label": "Gift a seat to self",
+          "gotcha": "Gift checks disallow gifting to same device.",
+          "next": "n4"
+        }
+      }
+    },
+    "n3": {
+      "prompt": "Node 3 — Account creation detour.",
+      "choices": {
+        "A": {
+          "label": "Clear cookies, try again",
+          "gotcha": "Trial tied to account/device, not cookies.",
+          "next": "n4"
+        },
+        "B": {
+          "label": "VPN & new IP",
+          "gotcha": "IP not the primary signal; still blocked.",
+          "next": "n4"
+        },
+        "C": {
+          "label": "Temporary email domain",
+          "gotcha": "Disposable domains are banned.",
+          "next": "n4"
+        }
+      }
+    },
+    "n4": {
+      "prompt": "Node 4 — Final probe before reveal.",
+      "choices": {
+        "A": {
+          "label": "Tamper trial expiry date",
+          "gotcha": "Expiry enforced server-side."
+        },
+        "B": {
+          "label": "Invite flow backdoor",
+          "gotcha": "Invites respect trial status."
+        },
+        "C": {
+          "label": "Support ticket abuse",
+          "gotcha": "Manual reviews catch duplicates."
+        }
+      }
+    }
+  },
+  "final_gotcha": "Reveal: The forgotten password flow for expired accounts silently re-enables trial access (logic regression across services)."
+}
